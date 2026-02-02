@@ -19,6 +19,7 @@ public class QueryReqConverter {
         queryNLReq.setText2SQLType(
                 parseContext.enableLLM() ? Text2SQLType.LLM_OR_RULE : Text2SQLType.ONLY_RULE);
         queryNLReq.setDataSetIds(getDataSetIds(parseContext));
+        // 获得 agent的prompt
         queryNLReq.setChatAppConfig(parseContext.getAgent().getChatAppConfig());
         queryNLReq.setSelectedParseInfo(parseContext.getRequest().getSelectedParse());
         return queryNLReq;

@@ -65,7 +65,7 @@ public class NL2SQLParser implements ChatQueryParser {
             + "#Current Mapped Schema: {{current_schema}}"
             + "#History Question: {{history_question}}"
             + "#History Mapped Schema: {{history_schema}}" + "#History SQL: {{history_sql}}"
-            + "#Rewritten Question: ";
+            + "#Rewritten Question: "; //多轮对话改写
 
     public NL2SQLParser() {
         ChatAppManager.register(APP_KEY_MULTI_TURN,
@@ -165,7 +165,7 @@ public class NL2SQLParser implements ChatQueryParser {
         resp.setParseTimeCost(parseResp.getParseTimeCost());
         resp.setErrorMsg(parseResp.getErrorMsg());
     }
-
+    // 入口：重写多轮对话
     private void rewriteMultiTurn(ParseContext parseContext, QueryNLReq queryNLReq) {
         ChatApp chatApp = parseContext.getAgent().getChatAppConfig().get(APP_KEY_MULTI_TURN);
         if (Objects.isNull(chatApp) || !chatApp.isEnable()) {
@@ -248,7 +248,7 @@ public class NL2SQLParser implements ChatQueryParser {
         Collections.reverse(contextualList);
         return contextualList;
     }
-
+    // 入口：新增召回few shots
     private void addDynamicExemplars(ParseContext parseContext, QueryNLReq queryNLReq) {
         ExemplarServiceImpl exemplarManager = ContextUtils.getBean(ExemplarServiceImpl.class);
         EmbeddingConfig embeddingConfig = ContextUtils.getBean(EmbeddingConfig.class);

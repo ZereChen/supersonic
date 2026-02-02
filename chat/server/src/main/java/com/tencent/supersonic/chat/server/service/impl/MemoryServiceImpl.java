@@ -61,6 +61,7 @@ public class MemoryServiceImpl implements MemoryService, CommandLineRunner {
         }
     }
 
+    // 新增向量数据库逻辑
     @Override
     public void updateMemory(ChatMemoryUpdateReq chatMemoryUpdateReq, User user) {
         ChatMemoryDO chatMemoryDO = chatMemoryRepository.getMemory(chatMemoryUpdateReq.getId());

@@ -58,6 +58,8 @@ public class RetrieveServiceImpl implements RetrieveService {
     @Autowired
     private SearchMatchStrategy searchMatchStrategy;
 
+
+    // 召回搜索
     @Override
     public List<SearchResult> retrieve(QueryNLReq queryNLReq) {
         if (CollectionUtils.isEmpty(queryNLReq.getDataSetIds())) {
